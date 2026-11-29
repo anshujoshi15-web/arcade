@@ -100,6 +100,7 @@ function renderPiece(id, count, claimed, revealed) {
     role:'img',
     'aria-label':'Piece ' + id + (claimed ? ', completed' : ', ' + count + ' held')
   });
+  const block = svgElement('g', {transform:claimed ? 'translate(0 0)' : 'translate(5 5) scale(.9)'});
   const art = svgElement('g', {class:revealed ? 'just-found' : ''});
   if (shown) {
     const clip = svgElement('clipPath', {id:clipId});
@@ -118,7 +119,8 @@ function renderPiece(id, count, claimed, revealed) {
     number.textContent = count > 1 ? id + ' ×' + count : id;
     art.append(number);
   }
-  item.append(art);
+  block.append(art);
+  item.append(block);
   return item;
 }
 

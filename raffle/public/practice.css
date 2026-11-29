@@ -76,11 +76,13 @@
 .puzzle .practice-board progress { background: #d9dff4; }
 .puzzle .practice-board progress::-webkit-progress-bar { background: #d9dff4; }
 .jigsaw-board { display: block; width: 100%; height: auto; overflow: hidden; border-radius: 8px; background: #f3f1ff; }
-.jigsaw-edge { fill: #f3f1ff; stroke: #a59ac9; stroke-width: 1.25; }
-.jigsaw-piece.owned .jigsaw-edge { fill: none; stroke: #fff8; }
+.jigsaw-edge { fill: #e4def9; stroke: #9485bf; stroke-width: 1.6; }
+.jigsaw-piece.owned .jigsaw-edge { fill: none; stroke: #ffffffe6; }
 .jigsaw-piece text { fill: #52497a; font-weight: 700; font-size: 20px; }
 .jigsaw-piece.owned text { fill: #31254e; paint-order: stroke; stroke: #fffc; stroke-width: 4px; }
 .jigsaw-board.completed .jigsaw-edge { stroke: none; }
 .jigsaw-piece .just-found { animation: jigsaw-reveal .35s ease-out; }
 @keyframes jigsaw-reveal { from { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .jigsaw-piece .just-found { animation: none; } }
+
+.jigsaw-board:not(.completed) .jigsaw-piece > g { filter: drop-shadow(0 2px 1px #41345d65); }
