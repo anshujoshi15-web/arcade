@@ -51,6 +51,7 @@ const routes = new Map([
   ['/treasure-hunt.mjs', ['text/javascript', publicFile('treasure-hunt.mjs')]],
   ['/treasure-map.jpg', ['image/jpeg', publicFile('treasure-map.jpg')]],
   ['/spin-wheel', ['text/html', publicFile('spin-wheel.html')]],
+  ['/spin-wheel-share.jpg', ['image/jpeg', publicFile('spin-wheel-share.jpg')]],
   ['/spin-wheel.css', ['text/css', publicFile('spin-wheel.css')]],
   ['/spin-wheel.mjs', ['text/javascript', publicFile('spin-wheel.mjs')]],
   ['/weekly-bingo', ['text/html', publicFile('weekly-bingo.html')]],
