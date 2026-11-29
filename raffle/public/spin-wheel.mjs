@@ -10,6 +10,9 @@ export const tiers = [
 ];
 export const tierFor = pocket => pocket % 2 === 0 ? tiers[0] : tiers[((pocket - 1) % 10) / 2 + 1];
 const sweep = 3.6;
+const spinDuration = 3000;
+// Start and finish at rest, with the fastest motion near the middle.
+const easeMotion = progress => progress ** 3 * (10 + progress * (-15 + 6 * progress));
 const wrap = angle => ((angle % 360) + 360) % 360;
 const polar = (radius, angle) => {
   const radians = angle * Math.PI / 180;
@@ -103,11 +106,10 @@ function setup() {
     playSound('spin');
     const start = performance.now();
     function frame(now) {
-      const t = Math.min(1,(now-start)/2200);
-      const wheelEase = 1-(1-t)**2;
-      const ballEase = 1-(1-t)**3;
-      const drop = Math.max(0,(t-.76)/.24);
-      paint(wheelAngle+(endWheel-wheelAngle)*wheelEase,ballAngle+(endBall-ballAngle)*ballEase,247-42*drop);
+      const t = Math.min(1, (now - start) / spinDuration);
+      const motion = easeMotion(t);
+      const drop = easeMotion(Math.max(0, (t - .76) / .24));
+      paint(wheelAngle+(endWheel-wheelAngle)*motion,ballAngle+(endBall-ballAngle)*motion,247-42*drop);
       if (t < 1) requestAnimationFrame(frame);
       else finish();
     }
