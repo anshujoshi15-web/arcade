@@ -87,3 +87,14 @@
 
 .jigsaw-board:not(.completed) .jigsaw-edge { filter: drop-shadow(0 1px .55px #44356385); }
 .jigsaw-board:not(.completed) .jigsaw-piece.owned .jigsaw-edge { stroke-width: 1.8; }
+
+.raffle-trial .practice-hero {
+  background: radial-gradient(ellipse at 80% 50%, #183d89, #0b1638 70%);
+}
+@media (min-width: 691px) {
+  .raffle-trial .practice-hero {
+    padding-right: 43%;
+    background: url('/house-raffle-ticket-gold.svg') right 5% center / 36% auto no-repeat,
+      radial-gradient(ellipse at 80% 50%, #183d89, #0b1638 70%);
+  }
+}
