@@ -72,3 +72,28 @@ The verifier checks the network, confirmations, sender, recipient and ETH
 amount, and outputs unsigned calldata. The House can then sign recordPayout
 with the verified hash. The prize page links recorded payouts and the
 on-chain donation settlement receipt.
+
+## Release checks and Remix verification
+
+The read-only release tool reproduces the checked-in ABI and bytecode before
+it exports self-contained Standard JSON for the explorer. Use the Solidity
+source for deployment in Remix, and the exported JSON for verification as
+contracts/PuzzlePrint.sol:PuzzlePrint with compiler v0.8.24+commit.e11b9ed9.
+
+    node raffle/puzzle-release.mjs export PuzzlePrint-Standard-JSON.json
+    node raffle/puzzle-release.mjs metadata
+    node raffle/puzzle-release.mjs prepare sepolia puzzle-round-config.json
+    node raffle/puzzle-release.mjs inspect sepolia CONTRACT_ADDRESS
+
+Use an input file with house, nominees (an ordered array of addresses),
+subscription (a quoted decimal string), opens and closes (UTC ISO timestamps
+with seconds and a trailing Z). The prepare command prints Remix arguments
+and ABI-encoded constructor data. The inspect command checks chain, currency,
+coordinator, key hash, supply, funding gate, metadata, and consumer status.
+It also reports LINK. A positive balance does not establish funding sufficiency.
+Use base in place of sepolia to prepare or inspect a mainnet deployment.
+
+Before mainnet, review how the draft expires a timed-out VRF request against
+Chainlink's [VRF security guidance](https://docs.chain.link/vrf/v2-5/security).
+The production design must prevent skipping a randomness result. The
+read-only checks do not audit the contract or replace the live testnet run.
