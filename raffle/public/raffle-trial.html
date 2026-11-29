@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House Raffle Free Trial · House Arcade</title>
+<meta name="description" content="Try House Raffle for free with sample tickets. No wallet, payment, NFTs, or prizes.">
+<link rel="stylesheet" href="/arcade-theme.css"><link rel="stylesheet" href="/practice.css">
+</head><body>
+<header class="arcade-header"><div class="arcade-chrome"><a class="arcade-brand" href="/">House Arcade</a><nav class="arcade-nav" aria-label="Main navigation"><a href="/#games">Games</a><a href="/raffle" aria-current="page">House Raffle</a><a href="/help">Help</a></nav></div></header>
+<main class="practice">
+  <section class="practice-hero"><small>Preview · Free trial only</small><h1>House Raffle</h1><p>Try the ticket experience in your browser. Trial tickets are samples and stay on this page. Nothing is sent to a wallet.</p></section>
+  <div class="practice-grid">
+    <section class="practice-board" aria-labelledby="sample-title">
+      <h2 id="sample-title">Sample ticket</h2>
+      <p id="sample-serial">Draw a trial ticket to reveal its serial.</p>
+      <img id="sample-art" hidden width="800" height="400" style="display:block;width:100%;height:auto" alt="">
+    </section>
+    <section class="practice-panel" id="enter">
+      <h2>Try the raffle</h2>
+      <p>Practice draws are free. They do not enter the paid round or award prizes.</p>
+      <div class="practice-actions"><button id="trial-ticket" class="primary" type="button" disabled>Draw a sample ticket</button><button id="trial-draw" type="button" disabled>Run a sample draw</button></div>
+      <p id="trial-status" class="practice-status" role="status"></p>
+      <p>Paid and free on-chain entries through the Arcade are paused.</p>
+    </section>
+  </div>
+  <section class="practice-panel" id="raffle-rules" style="margin-top:24px"><h2>Trial rules</h2><p>Each sample ticket has a random number from 00001 to 10000. A sample draw picks five distinct numbers from that range. No wallet, USDC, NFTs, or prizes are involved.</p><p><a href="/how-it-works">How the paid raffle works when open</a></p></section>
+</main><!-- arcade-footer -->
+<script type="module" src="/raffle-trial.mjs"></script></body></html>

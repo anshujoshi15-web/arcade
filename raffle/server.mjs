@@ -21,6 +21,9 @@ const footer = fs.readFileSync(publicFile('footer.html'), 'utf8');
 function pageContent(file) {
   return fs.readFileSync(file, 'utf8')
     .replace('<!-- arcade-footer -->', footer)
+    .replace('<!-- raffle-availability -->', raffleEntriesPaused ?
+      'Free trial only. Sample tickets stay in your browser.' :
+      'Collect NFT raffle tickets or claim a free weekly entry.')
     .replace('<!-- arcade-json-ld -->', () => '<script type="application/ld+json">' +
       JSON.stringify(structuredData).replaceAll('<', '\\u003c') + '</script>')
     .replace(/(<title>)/i, '<link rel="icon" type="image/png" href="/arcade-favicon.png?v=3"><link rel="apple-touch-icon" href="/arcade-logo.png?v=3">$1')
@@ -84,8 +87,9 @@ const routes = new Map([
   ['/admin.js', ['text/javascript', publicFile('admin.js')]],
   ['/how-it-works', ['text/html', publicFile('how-it-works.html')]],
   ['/', ['text/html', publicFile(hosted ? 'arcade.html' : 'index.html')]],
-  ['/raffle', ['text/html', publicFile('index.html')]],
-  ['/wallet', ['text/html', publicFile('index.html')]],
+  ['/raffle-trial.mjs', ['text/javascript', publicFile('raffle-trial.mjs')]],
+  ['/raffle', ['text/html', publicFile(raffleEntriesPaused ? 'raffle-trial.html' : 'index.html')]],
+  ['/wallet', ['text/html', publicFile(raffleEntriesPaused ? 'raffle-trial.html' : 'index.html')]],
   ['/wallet.js', ['text/javascript', publicFile('wallet.js')]],
   ['/ethers.js', ['text/javascript', ethersBundle]]
 ]);
