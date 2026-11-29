@@ -105,13 +105,16 @@ function renderPiece(id, count, claimed, revealed) {
     const clip = svgElement('clipPath', {id:clipId});
     clip.append(svgElement('path', {d:path}));
     art.append(clip, svgElement('image', {
-      href:'/puzzle-art.jpg', x:-x, y:-y, width:500, height:500,
+      href:'/puzzle-art.jpg?v=spiral-mosaic', x:-x, y:-y, width:500, height:500,
       preserveAspectRatio:'xMidYMid slice', 'clip-path':'url(#' + clipId + ')'
     }));
   }
-  art.append(svgElement('path', {d:path, class:'jigsaw-edge'}));
+  art.append(svgElement('path', {
+    d:path, class:'jigsaw-edge', fill:shown ? 'none' : '#f3f1ff',
+    stroke:claimed ? 'none' : shown ? '#ffffff88' : '#a59ac9', 'stroke-width':1.25
+  }));
   if (!claimed) {
-    const number = svgElement('text', {x:50, y:55, 'text-anchor':'middle', 'aria-hidden':'true'});
+    const number = svgElement('text', {x:50, y:55, 'text-anchor':'middle', 'aria-hidden':'true', fill:'#52497a', 'font-size':20});
     number.textContent = count > 1 ? id + ' ×' + count : id;
     art.append(number);
   }

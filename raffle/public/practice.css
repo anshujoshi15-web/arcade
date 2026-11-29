@@ -1,7 +1,7 @@
 .practice {
   --accent: #a9b6ff;
   --ink: #121f40;
-  --art: url('/puzzle-art.jpg');
+  --art: url('/puzzle-art.jpg?v=spiral-mosaic');
   width: min(1080px, calc(100% - 32px));
   margin: 0 auto;
   padding: clamp(20px, 5vw, 48px) 0;
