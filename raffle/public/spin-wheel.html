@@ -1,43 +1,47 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spin Wheel Practice · House Arcade</title>
-<link rel="stylesheet" href="/arcade-theme.css"><link rel="stylesheet" href="/wallet-button.css"><link rel="stylesheet" href="/practice.css"><link rel="stylesheet" href="/spin-wheel.css">
+<link rel="stylesheet" href="/arcade-theme.css"><link rel="stylesheet" href="/wallet-button.css"><link rel="stylesheet" href="/practice.css"><link rel="stylesheet" href="/spin-wheel.css?v=roulette">
 </head><body>
 <header class="arcade-header"><div class="arcade-chrome"><a class="arcade-brand" href="/">House Arcade</a><nav class="arcade-nav" aria-label="Main navigation"><a href="/#games">Games</a><a href="/raffle">House Raffle</a><a href="/spin-wheel" aria-current="page">Spin Wheel</a><a href="/help">Help</a></nav><div class="wallet-actions"><button class="wallet-button" id="connect" type="button" data-wallet-header disabled>Connect wallet</button><span id="wallet-feedback" class="wallet-feedback" role="status"></span></div></div></header>
 <main class="practice spin-practice">
-  <section class="practice-hero"><small>Free practice</small><h1>Spin Wheel</h1><p>Follow the pointer to one of 100 stops. Land on a bonus or a jackpot entry and see what happens next.</p></section>
+  <section class="practice-hero"><small>Free practice</small><h1>Spin Wheel</h1><p>Watch the ball settle into one of 100 numbered pockets.</p></section>
   <div class="practice-grid">
     <section class="practice-board" aria-labelledby="wheel-title">
       <h2 id="wheel-title">The wheel</h2>
-      <div class="spin-stage">
-        <span class="spin-pointer" aria-hidden="true"></span>
-        <div class="spin-disc" id="spin-disc" aria-hidden="true"></div>
-        <div class="spin-center" aria-hidden="true"><strong id="spin-stop">—</strong><small>Stop</small></div>
+      <div class="spin-stage" id="roulette-stage">
+        <svg viewBox="-5 -5 510 510" class="roulette-wheel" aria-hidden="true">
+          <defs><radialGradient id="roulette-metal"><stop stop-color="#243a69"/><stop offset=".72" stop-color="#101b36"/><stop offset=".91" stop-color="#334b73"/><stop offset="1" stop-color="#080f23"/></radialGradient></defs>
+          <circle cx="250" cy="250" r="244" fill="url(#roulette-metal)" stroke="#7389b8" stroke-width="2"/>
+          <g id="spin-disc"></g>
+          <circle id="roulette-ball" r="5" cx="250" cy="3" fill="#fff" stroke="#7187ae" stroke-width="1.4"/>
+        </svg>
+        <div class="spin-center" aria-hidden="true"><strong id="spin-stop">—</strong><small id="spin-color">Pocket</small></div>
       </div>
-      <p>Each stop has an equal chance.</p>
+      <p>Each pocket has a 1 in 100 chance.</p>
     </section>
     <section class="practice-panel">
       <h2>Take a spin</h2>
-      <p>Play without a wallet. Tokens and jackpot entries here are practice results.</p>
-      <div class="practice-actions"><button class="primary" id="spin" type="button" disabled>Spin the wheel</button></div>
+      <div class="practice-actions"><button class="primary" id="spin" type="button" disabled>Practice Spin</button><button type="button" disabled aria-describedby="real-spin-status">Real Spin</button></div>
+      <p id="real-spin-status">Real Spin is coming soon.</p>
       <p id="spin-result" class="practice-status" role="status">Ready to spin.</p>
       <dl class="spin-tally">
         <div><dt>Spins</dt><dd id="spin-count">0</dd></div>
-        <div><dt>Practice tokens</dt><dd id="token-count">0</dd></div>
-        <div><dt>Jackpot entries</dt><dd id="jackpot-count">0</dd></div>
+        <div><dt>Practice points</dt><dd id="token-count">0</dd></div>
       </dl>
-      <h2>What each stop awards</h2>
-      <table class="spin-outcomes"><thead><tr><th scope="col">Stops</th><th scope="col">Practice result</th></tr></thead><tbody>
-        <tr><th scope="row"><span class="spin-swatch miss"></span>00–73</th><td>No win</td></tr>
-        <tr><th scope="row"><span class="spin-swatch one"></span>74–88</th><td>1 token</td></tr>
-        <tr><th scope="row"><span class="spin-swatch two"></span>89–92</th><td>2 tokens</td></tr>
-        <tr><th scope="row"><span class="spin-swatch five"></span>93</th><td>5 tokens</td></tr>
-        <tr><th scope="row"><span class="spin-swatch jackpot"></span>94–99</th><td>Jackpot entry</td></tr>
+      <h2>Pocket prizes</h2>
+      <table class="spin-outcomes"><thead><tr><th scope="col">Colour</th><th scope="col">Practice result</th><th scope="col">Chance</th></tr></thead><tbody>
+        <tr><th scope="row"><span class="spin-swatch pink"></span>Pink-red</th><td>1 point</td><td>10%</td></tr>
+        <tr><th scope="row"><span class="spin-swatch gold"></span>Yellow-gold</th><td>2 points</td><td>10%</td></tr>
+        <tr><th scope="row"><span class="spin-swatch cyan"></span>Cyan-blue</th><td>3 points</td><td>10%</td></tr>
+        <tr><th scope="row"><span class="spin-swatch green"></span>Green</th><td>4 points</td><td>10%</td></tr>
+        <tr><th scope="row"><span class="spin-swatch purple"></span>Purple</th><td>5 points</td><td>10%</td></tr>
+        <tr><th scope="row"><span class="spin-swatch white"></span>White</th><td>No win</td><td>50%</td></tr>
       </tbody></table>
     </section>
   </div>
   <p class="practice-note">Practice uses no funds and pays no prizes. <a href="/spin-wheel/rules#planned-rules">Read the planned rules</a>.</p>
 </main>
 <!-- arcade-footer -->
-<script type="module" src="/wallet-button.js"></script><script type="module" src="/spin-wheel.mjs"></script>
+<script type="module" src="/wallet-button.js"></script><script type="module" src="/spin-wheel.mjs?v=roulette"></script>
 </body></html>

@@ -1,38 +1,50 @@
 .practice.spin-practice {
-  --accent: #f9cf7f;
+  --accent: #c798ff;
   --art: repeating-conic-gradient(from 20deg at 85% 50%, #2c4c99 0 8deg, #121f40 8deg 16deg);
 }
 .spin-stage {
+  --roulette-glow: #58eaff;
   position: relative;
   width: min(100%, 30rem);
-  aspect-ratio: 1;
-  overflow: clip;
-  overflow-clip-margin: 8px;
   margin: 1.25rem auto;
+  isolation: isolate;
 }
-.spin-disc {
-  width: 100%;
-  height: 100%;
-  border: 8px solid #eac477;
+.spin-stage::before {
+  position: absolute;
+  inset: 6%;
+  z-index: -1;
+  content: '';
   border-radius: 50%;
-  background:
-    radial-gradient(circle, #03091b50 0 35%, transparent 69%, #06102691 100%),
-    repeating-conic-gradient(transparent 0 3.2deg, #e6f0ff95 3.2deg 3.6deg),
-    conic-gradient(#244a90 0 74%, #217b74 74% 89%, #9a61df 89% 93%, #ec6a85 93% 94%, #ffd175 94%);
-  box-shadow: inset 0 0 0 2px #fff2b999, inset 0 0 20px #050c22, 0 0 0 3px #745d35, 0 7px 0 1px #56442b, 0 12px 16px #020b20;
+  box-shadow: 0 0 46px 18px var(--roulette-glow);
+  opacity: .13;
+  transition: opacity .35s ease-out, box-shadow .12s linear;
 }
-.spin-pointer { position: absolute; z-index: 2; top: -6px; left: 50%; width: 26px; height: 36px; transform: translateX(-50%); background: linear-gradient(100deg,#a57532,#fff1bf 50%,#d7a04a); clip-path: polygon(0 0,100% 0,50% 100%); }
-.spin-center { position: absolute; inset: 35%; display: grid; place-content: center; text-align: center; border: 2px solid #eac477; border-radius: 50%; background: radial-gradient(circle at 32% 22%,#365c9f,#101f42 70%); box-shadow: inset 0 2px 3px #fff5bd40, 0 6px 0 #10101e, 0 11px 17px #03091c9c; }
+.spin-stage.spinning::before { opacity: .42; }
+.roulette-wheel { display: block; width: 100%; height: auto; overflow: visible; }
+.roulette-pocket path { fill: var(--pocket-color); stroke: #17213c; stroke-width: 1; }
+.roulette-pocket text { fill: #141a2f; text-anchor: middle; dominant-baseline: central; font-size: 7px; font-weight: 800; }
+.roulette-pocket.landed path { stroke: #fff; stroke-width: 3.5; animation: pocket-pulse .55s ease-out 2; }
+@keyframes pocket-pulse { 50% { filter: drop-shadow(0 0 4px var(--pocket-color)) brightness(1.22); } }
+@media(prefers-reduced-motion:reduce) {
+  .roulette-pocket.landed path { animation: none; }
+  .spin-stage::before { transition: none; }
+}
+.spin-center {
+  position: absolute; inset: 35%; display: grid; place-content: center; text-align: center;
+  border: 2px solid #7487ad; border-radius: 50%;
+  background: radial-gradient(circle at 32% 22%,#365c9f,#101f42 70%);
+  box-shadow: inset 0 2px 3px #fff5bd40, 0 6px 12px #03091c9c;
+}
 .spin-center strong { font-size: clamp(1.35rem, 6vw, 2.6rem); line-height: 1; }
-.spin-center small { color: #f9cf7f; }
-.spin-tally { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.spin-center small { color: #e2eaff; font-size: clamp(.6rem,2vw,.82rem); }
+.spin-tally { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
 .spin-tally div { padding: 8px; background: #edf3ff; border-radius: 8px; text-align: center; }
-.spin-tally dt { font-size: .82rem; }
 .spin-tally dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
 .spin-outcomes { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: left; }
-.spin-outcomes th, .spin-outcomes td { padding: 6px 4px; border-bottom: 1px solid #d9e2f5; }
-.spin-swatch { display: inline-block; width: .75rem; height: .75rem; margin-right: .35em; border-radius: 50%; background: #244a90; }
-.spin-swatch.one { background: #217b74; }
-.spin-swatch.two { background: #9a61df; }
-.spin-swatch.five { background: #ec6a85; }
-.spin-swatch.jackpot { background: #ffd175; }
+.spin-outcomes th, .spin-outcomes td { padding: 6px 3px; border-bottom: 1px solid #d9e2f5; }
+.spin-swatch { display: inline-block; width: .72rem; height: .72rem; margin-right: .3em; border: 1px solid #66779c; border-radius: 50%; background: #f3f7ff; }
+.spin-swatch.pink { background: #ff527d; }
+.spin-swatch.gold { background: #ffe269; }
+.spin-swatch.cyan { background: #58eaff; }
+.spin-swatch.green { background: #6aff9c; }
+.spin-swatch.purple { background: #c798ff; }

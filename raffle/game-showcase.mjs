@@ -13,8 +13,8 @@ const choices = (first, second) => '<div class="showcase-choices" aria-hidden="t
 const showcases = {
   '/puzzle-print':['puzzle','Collect pieces. Trade duplicates. Complete the artwork.',
     grid(25,'Illustration of the 25-piece Puzzle Print collection'), '25 unique pieces form one complete set.'],
-  '/spin-wheel':['wheel','Every spin lands on one of 100 stops.',
-    '<div class="showcase-wheel" aria-hidden="true"><span>100</span></div>', 'Some stops award instant prizes or an entry into the weekly jackpot.'],
+  '/spin-wheel':['wheel','Every spin lands in one of 100 equal pockets.',
+    '<div class="showcase-wheel" aria-hidden="true"><span>100</span></div>', 'Five neon prize tiers alternate with white pockets.'],
   '/weekly-bingo':['bingo','Cover all 24 numbers for a blackout.',
     grid(25,'Sample bingo card with a free center',bingoCard), 'The first full card takes the pool. Cards that finish on the same ball share it.'],
   '/treasure-hunt':['treasure','Find the pieces that reveal the hidden spot.',

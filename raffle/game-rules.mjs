@@ -10,10 +10,10 @@ export const gameRules = {
   '/spin-wheel': {
     name:'Spin Wheel',
     entry:'1 USDC on Base per spin. Up to 25 per purchase, 100 per wallet per day, and 500 per week.',
-    rows:[['0–73','No win'],['74–88','$1 in Base ETH / 1 bonus token'],['89–92','$2 in Base ETH / 2 bonus tokens'],['93','$5 in Base ETH / 5 bonus tokens'],['94–99','Weekly jackpot entry']],
-    headings:['Wheel stops','Paid result / free result'],
-    notes:[paidEntrySplit, 'All 100 stops have equal weight. On-chain randomness determines the result. Free spins can earn jackpot entries and pay instant bonuses in the winner’s chosen House token.',
-      'The weekly jackpot accrues $0.05 in Base ETH value per paid spin, plus rollover. The jackpot draw is scheduled for Sunday at 8 p.m. Mountain Time (03:00 UTC Monday during MST, 02:00 UTC Monday during MDT). It needs 2,000 paid spins and at least one jackpot entry. If either is missing, the jackpot carries forward.']
+    rows:[['Pink-red','10% · Tier 1'],['Yellow-gold','10% · Tier 2'],['Cyan-blue','10% · Tier 3'],['Green','10% · Tier 4'],['Purple','10% · Tier 5'],['White','50% · No win']],
+    headings:['Pocket colour','Chance and prize tier'],
+    notes:[paidEntrySplit, 'The roulette wheel has 100 equally likely pockets numbered 1–100. Five neon colours alternate with white. The counter-spinning ball shows the result.',
+      'Practice Spin awards practice points only. Real Spin remains closed. The five paid Base ETH prize amounts and free-entry House-token amounts must be published before prize play opens. Free prize spins will pay in House tokens only. All prizes will be funded from the 33% player share.']
   },
   '/weekly-bingo': {
     name:'Weekly Bingo',
