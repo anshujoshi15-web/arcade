@@ -19,7 +19,7 @@
         <h1 id="raffle-title">House Raffle</h1>
         <p class="raffle-intro">A numbered NFT with every entry. Keep the ticket after the draw.</p>
         <div class="raffle-actions">
-          <a class="primary" href="#enter">Enter the round</a>
+          <a class="primary" id="entry-link" href="#enter">Enter the round</a>
           <a class="secondary" href="/how-it-works">How it works</a>
         </div>
       </div>
@@ -30,7 +30,7 @@
     </div>
   </section>
   <div class="raffle-wrap raffle-content">
-    <p role="status" id="status">Loading round…</p>
+    <p id="entry-pause" class="notice" hidden>Raffle entries are temporarily paused while the site is being updated.</p>\n    <p role="status" id="status">Loading round…</p>
     <div id="game" hidden>
       <section class="round-metrics" aria-label="Round statistics">
         <div><span>Tickets remaining</span><strong id="available"></strong><small>10,000 total tickets per round, including free and bonus entries</small></div>
@@ -84,6 +84,6 @@
   </div>
 </main>
 <!-- arcade-footer -->
-<script type="module" src="/wallet.js"></script>
+<script type="module" src="/wallet.js?v=entry-pause"></script>
 </body>
 </html>

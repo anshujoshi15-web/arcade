@@ -5,8 +5,23 @@ import {BrowserProvider,Contract,JsonRpcProvider,formatUnits} from '/ethers.js';
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(formatUnits(n,6)).toLocaleString('en-US',{style:'currency',currency:'USD'});
 const abi=await fetch('/abi.json').then(r=>r.json());
-const cfg=await fetch('/round.json').then(r=>r.json()).catch(()=>({error:'Unable to load the raffle round. Please refresh and try again.'}));
-const paidEntryEnabled = cfg.local === true || cfg.paidSalesEnabled === true;
+const cfg=await fetch('/round.json', {cache:'no-store'}).then(r=>r.json()).catch(()=>({error:'Unable to load the raffle round. Please refresh and try again.'}));
+const pausedMessage = 'Raffle entries are temporarily paused.';
+const entriesPaused = cfg.entriesPaused === true;
+const paidEntryEnabled = !entriesPaused && (cfg.local === true || cfg.paidSalesEnabled === true);
+if (entriesPaused) {
+  $('entry-pause').hidden = false;
+  $('entry-link').textContent = 'Entry status';
+}
+async function ensureEntriesOpen() {
+  if (cfg.local) return;
+  if (entriesPaused) throw new Error(pausedMessage);
+  const response = await fetch('/round.json', {cache:'no-store'});
+  if (!response.ok) throw new Error('Entry status is unavailable. Try again shortly.');
+  const current = await response.json();
+  if (current.entriesPaused) throw new Error(pausedMessage);
+  if (current.address?.toLowerCase() !== cfg.address?.toLowerCase()) throw new Error('The active round changed. Reload before entering.');
+}
 let provider,contract,signer,account,busy=false,historyLoaded=false;
 let targetTime=0,drawFinished=false,awaitingThreshold=false;
 function tick(){
@@ -143,7 +158,7 @@ async function refresh(){
   const atWalletLimit = wallet && (await Promise.all([contract.issued(wallet), contract.balanceOf(wallet)]))
     .some(count => count >= 100n);
   if (wallet !== account) return;
-  const canEnter = eligible && open && !atWalletLimit;
+  const canEnter = !entriesPaused && eligible && open && !atWalletLimit;
   const isOperator = account && [c.house, c.registrar].some(address => address.toLowerCase() === account.toLowerCase());
   const canBuy = account && open && !atWalletLimit && (eligible || (publicPaidEntry && !isOperator));
   const freeUsed = canEnter && freeCapacity && await contract.usedFree(account);
@@ -152,6 +167,7 @@ async function refresh(){
     freeUsed ? 'already claimed this week' : 'available';
   $('eligibility').textContent = cancelled ? 'Round cancelled. Free entries are void.' :
     !open ? (closed ? 'Round closed to entries.' : 'Entries have not opened yet.') :
+    entriesPaused ? pausedMessage :
     !account ? 'Connect your wallet to check paid and free entry.' :
     isOperator ? 'House and registrar wallets cannot enter.' :
     atWalletLimit ? 'This wallet has reached the 100-ticket limit.' :
@@ -188,6 +204,7 @@ async function act(send, successSound = 'ticket') {
   }
 }
 $('buy').onclick = () => act(async () => {
+  await ensureEntriesOpen();
   if (!paidEntryEnabled) throw Error('Paid entry is disabled for this round.');
   const quantity = Number($('qty').value);
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > 25) throw Error('Enter 1–25 tickets.');
@@ -204,10 +221,18 @@ $('buy').onclick = () => act(async () => {
   if (await token.balanceOf(buyer) < price) throw Error('You need ' + quantity + ' USDC on Base for this purchase.');
   if (await token.allowance(buyer, cfg.address) < price) await (await token.approve(cfg.address, price)).wait();
   if (session !== walletUpdate) throw Error('Your wallet changed. Reconnect and try again.');
+  await ensureEntriesOpen();
   await raffle.buy.staticCall(quantity, nominee);
   return raffle.buy(quantity, nominee);
 });
-$('bonus').onclick=()=>act(()=>contract.claimBonus(Number($('nominee').value)));$('free').onclick=()=>act(()=>contract.claimFree(Number($('nominee').value)));
+$('bonus').onclick = () => act(async () => {
+  await ensureEntriesOpen();
+  return contract.claimBonus(Number($('nominee').value));
+});
+$('free').onclick = () => act(async () => {
+  await ensureEntriesOpen();
+  return contract.claimFree(Number($('nominee').value));
+});
 if (cfg.local) {
   window.ethereum?.on?.('accountsChanged',()=>location.reload());
   window.ethereum?.on?.('chainChanged',()=>location.reload());

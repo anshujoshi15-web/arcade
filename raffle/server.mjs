@@ -11,6 +11,7 @@ import { createRequire } from 'node:module';
 import { resolve, dirname } from 'node:path';
 
 const hosted = process.env.HOUSE_ARCADE_HOSTED === '1';
+const raffleEntriesPaused = hosted && process.env.RAFFLE_ENTRIES_PAUSED !== 'false';
 const require = createRequire(import.meta.url);
 const ethersBundle = resolve(dirname(require.resolve('ethers')), '../dist/ethers.min.js');
 const artifact = JSON.parse(fs.readFileSync(new URL('./HouseRaffle.json', import.meta.url)));
@@ -212,7 +213,10 @@ export function handleRequest(req, res) {
           address?.toLowerCase() === mainnetRound.address.toLowerCase() &&
           mainnetRound.paidSalesEnabled === true;
         const salesEnabled = paidSalesEnabled === undefined ? roundDefault : paidSalesEnabled === true;
-        res.end(JSON.stringify(address ? {address, chainId, rpc, labels, deploymentBlock, paidSalesEnabled: salesEnabled} : {}));
+        res.end(JSON.stringify(address ? {
+          address, chainId, rpc, labels, deploymentBlock,
+          entriesPaused:raffleEntriesPaused, paidSalesEnabled:!raffleEntriesPaused && salesEnabled
+        } : {entriesPaused:raffleEntriesPaused}));
       } catch {
         res.writeHead(503).end(JSON.stringify({error:'The raffle round is unavailable.'}));
       }
