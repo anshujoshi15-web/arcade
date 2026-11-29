@@ -46,6 +46,7 @@ const routes = new Map([
   ['/puzzle-live.mjs', ['text/javascript', publicFile('puzzle-live.mjs')]],
   ['/treasure-hunt', ['text/html', publicFile('treasure-hunt.html')]],
   ['/puzzle.js', ['text/javascript', publicFile('puzzle.js')]],
+  ['/puzzle-print-share.jpg', ['image/jpeg', publicFile('puzzle-print-share.jpg')]],
   ['/puzzle-art.jpg', ['image/jpeg', publicFile('puzzle-art.jpg')]],
   ['/treasure-hunt.mjs', ['text/javascript', publicFile('treasure-hunt.mjs')]],
   ['/treasure-map.jpg', ['image/jpeg', publicFile('treasure-map.jpg')]],
