@@ -85,4 +85,5 @@
 @keyframes jigsaw-reveal { from { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .jigsaw-piece .just-found { animation: none; } }
 
-.jigsaw-board:not(.completed) .jigsaw-piece > g { filter: drop-shadow(0 2px 1px #41345d65); }
+.jigsaw-board:not(.completed) .jigsaw-edge { filter: drop-shadow(0 1px .55px #44356385); }
+.jigsaw-board:not(.completed) .jigsaw-piece.owned .jigsaw-edge { stroke-width: 1.8; }
